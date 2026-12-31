@@ -21,6 +21,8 @@ Install using Cargo:
 cargo install mdbook-yapp
 ```
 
+Run `mdbook-yapp --version` or `mdbook-yapp -V` to check the installed version.
+
 Configure this preprocessor by adding to your `book.toml` the following line:
 
 ```toml
