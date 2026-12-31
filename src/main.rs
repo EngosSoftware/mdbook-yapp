@@ -57,11 +57,14 @@ impl Preprocessor for Yapp {
 
 /// Returns application commands.
 fn make_app() -> Command {
-  Command::new("yapp-preprocessor").about("mdBook preprocessor for simple text replacements").subcommand(
-    Command::new("supports")
-      .arg(Arg::new("renderer").required(true))
-      .about("Check whether a renderer is supported by this preprocessor"),
-  )
+  Command::new(env!("CARGO_PKG_NAME"))
+    .version(concat!("v", env!("CARGO_PKG_VERSION")))
+    .about("mdBook preprocessor for simple text replacements")
+    .subcommand(
+      Command::new("supports")
+        .arg(Arg::new("renderer").required(true))
+        .about("Check whether a renderer is supported by this preprocessor"),
+    )
 }
 
 /// Handles preprocessing command.
